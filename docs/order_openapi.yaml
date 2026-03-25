@@ -1,0 +1,83 @@
+openapi: 3.0.3
+info:
+  title: TM Forum Order API
+  version: "1.0"
+  description: Order service contract.
+servers:
+  - url: http://localhost:8082/tmf-api
+paths:
+  /productOrdering/v4/productOrder:
+    post:
+      summary: Create an order
+      tags: [orders]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Order'
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /productOrdering/v4/productOrder/{id}:
+    get:
+      summary: Get product order by ID
+      tags: [orders]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+        '404':
+          description: Not Found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+components:
+  schemas:
+    Order:
+      type: object
+      properties:
+        id:
+          type: string
+        href:
+          type: string
+        '@type':
+          type: string
+        customer_id:
+          type: string
+        product:
+          type: string
+      required: [id, customer_id, product]
+    ErrorResponse:
+      type: object
+      properties:
+        code:
+          type: string
+        reason:
+          type: string
+        message:
+          type: string
+        status:
+          type: string
+        referenceError:
+          type: string

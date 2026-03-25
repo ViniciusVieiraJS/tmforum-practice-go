@@ -1,0 +1,8 @@
+CREATE TABLE IF NOT EXISTS customer (
+    id VARCHAR(64) PRIMARY KEY,
+    name VARCHAR(255) NOT NULL,
+    email VARCHAR(255) NOT NULL,
+    href TEXT,
+    at_type VARCHAR(100),
+    created_at TIMESTAMP NOT NULL DEFAULT NOW()
+);

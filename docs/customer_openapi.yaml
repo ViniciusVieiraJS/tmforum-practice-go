@@ -1,0 +1,83 @@
+openapi: 3.0.3
+info:
+  title: TM Forum Customer API
+  version: "1.0"
+  description: Customer service contract.
+servers:
+  - url: http://localhost:8081/tmf-api
+paths:
+  /customerManagement/v4/customer:
+    post:
+      summary: Create a customer
+      tags: [customers]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Customer'
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Customer'
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /customerManagement/v4/customer/{id}:
+    get:
+      summary: Get customer by ID
+      tags: [customers]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Customer'
+        '404':
+          description: Not Found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+components:
+  schemas:
+    Customer:
+      type: object
+      properties:
+        id:
+          type: string
+        href:
+          type: string
+        '@type':
+          type: string
+        name:
+          type: string
+        email:
+          type: string
+      required: [id, name, email]
+    ErrorResponse:
+      type: object
+      properties:
+        code:
+          type: string
+        reason:
+          type: string
+        message:
+          type: string
+        status:
+          type: string
+        referenceError:
+          type: string

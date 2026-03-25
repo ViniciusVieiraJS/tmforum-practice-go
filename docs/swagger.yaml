@@ -1,0 +1,147 @@
+basePath: /tmf-api
+definitions:
+  api.ErrorResponse:
+    properties:
+      code:
+        type: string
+      message:
+        type: string
+      reason:
+        type: string
+      referenceError:
+        type: string
+      status:
+        type: string
+    type: object
+  customer.Customer:
+    properties:
+      '@type':
+        type: string
+      email:
+        type: string
+      href:
+        type: string
+      id:
+        type: string
+      name:
+        type: string
+    type: object
+  order.Order:
+    properties:
+      '@type':
+        type: string
+      customer_id:
+        type: string
+      href:
+        type: string
+      id:
+        type: string
+      product:
+        type: string
+    type: object
+host: localhost:8080
+info:
+  contact: {}
+  description: TM Forum-style API for customer and product order management.
+  title: TM Forum GO API
+  version: "1.0"
+paths:
+  /customerManagement/v4/customer:
+    post:
+      consumes:
+      - application/json
+      description: Creates a new customer
+      parameters:
+      - description: Customer payload
+        in: body
+        name: customer
+        required: true
+        schema:
+          $ref: '#/definitions/customer.Customer'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/customer.Customer'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/api.ErrorResponse'
+      summary: Create a customer
+      tags:
+      - customers
+  /customerManagement/v4/customer/{id}:
+    get:
+      description: Returns a customer by ID
+      parameters:
+      - description: Customer ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/customer.Customer'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/api.ErrorResponse'
+      summary: Get customer by ID
+      tags:
+      - customers
+  /productOrdering/v4/productOrder:
+    post:
+      consumes:
+      - application/json
+      description: Creates an order after validating customer existence
+      parameters:
+      - description: Order payload
+        in: body
+        name: order
+        required: true
+        schema:
+          $ref: '#/definitions/order.Order'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/order.Order'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/api.ErrorResponse'
+      summary: Create an order
+      tags:
+      - orders
+  /productOrdering/v4/productOrder/{id}:
+    get:
+      description: Returns a product order by ID
+      parameters:
+      - description: Order ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/order.Order'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/api.ErrorResponse'
+      summary: Get product order by ID
+      tags:
+      - orders
+swagger: "2.0"
